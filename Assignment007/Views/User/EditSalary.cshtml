@@ -1,0 +1,15 @@
+﻿@model Assignment007.Models.UserModel
+
+<h1>Edit Salary for @Model.FirstName @Model.LastName</h1>
+
+<form asp-action="EditSalary" method="post">
+    <input type="hidden" name="id" value="@Model.ID" />
+    <div class="form-group">
+        <label asp-for="Salary"></label>
+        <input asp-for="Salary" class="form-control" />
+        <span asp-validation-for="Salary" class="text-danger"></span>
+    </div>
+    <input type="submit" value="Save" class="btn btn-primary" />
+    <a asp-action="ListOfUsers" class="btn btn-secondary">Cancel</a>
+</form>
+

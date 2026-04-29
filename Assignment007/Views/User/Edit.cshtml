@@ -1,0 +1,26 @@
+﻿@model Assignment007.Models.UserModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h3>Which property do you want to edit for @Model.FirstName @Model.LastName?</h3>
+<div>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="ID" name="id" />
+
+        <div class="form-group">
+            <label>Select property to edit:</label>
+            <select name="EditChoice" class="form-control" required>
+                <option value="">-- Select --</option>
+                <option value="Salary">Salary</option>
+                <option value="YearsOfExperience">Years Of Experience</option>
+            </select>
+        </div>
+
+        <input type="submit" value="Continue" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

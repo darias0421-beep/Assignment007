@@ -1,0 +1,83 @@
+﻿@model IEnumerable<Assignment007.Models.UserModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>List of Users</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Department)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Position)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.YearsOfExperience)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Salary)
+            </th>
+            <th>
+                Award
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Department)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Position)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.YearsOfExperience)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Salary)
+            </td>
+                <td>
+                    @if (item.YearsOfExperience > 5 && item.YearsOfExperience <= 9)
+                    {
+                        <img src="~/bronzeribbon.png" alt="bronze medal" width="100" height="100" />
+                    }
+                    else if (item.YearsOfExperience > 9 && item.YearsOfExperience <= 15)
+                    {
+                        <img src="~/silverribbon.png" alt="silver medal" width="100" height="100" />
+                    }
+                    else if (item.YearsOfExperience > 15 && item.YearsOfExperience <= 20)
+                    {
+                        <img src="~/goldribbon.png" alt="gold medal" width="100" height="100" />
+                    }
+                </td>
+
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
