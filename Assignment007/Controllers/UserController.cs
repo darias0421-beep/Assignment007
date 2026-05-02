@@ -191,12 +191,12 @@ namespace Assignment007.Controllers
 
                 }
             }
-            return NotFound();//mhsgdsggjqgdkwqwk
+            return NotFound();
         }
 
         public async Task<IActionResult> DeletedUsers() {
             var deletedUsers = await userDbContext.DeletedUsers.ToListAsync();
-            return View(deletedUsers); //returns deleted users
+            return View(deletedUsers);
         }
 
     }
